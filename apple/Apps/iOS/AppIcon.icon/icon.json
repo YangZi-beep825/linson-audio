@@ -1,0 +1,47 @@
+{
+  "fill": {
+    "solid": "srgb:1.000,1.000,1.000,1.000"
+  },
+  "fill-specializations": [
+    {
+      "appearance": "dark",
+      "value": {"solid": "srgb:0.114,0.125,0.533,1.000"}
+    },
+    {
+      "appearance": "tinted",
+      "value": {"solid": "srgb:0.065,0.065,0.065,1.000"}
+    }
+  ],
+  "groups": [
+    {
+      "layers": [
+        {
+          "glass": false,
+          "image-name": "Linson.png",
+          "name": "Linson",
+          "fill-specializations": [
+            {
+              "appearance": "dark",
+              "value": {
+                "solid": "srgb:1.000,1.000,1.000,1.000"
+              }
+            },
+            {
+              "appearance": "tinted",
+              "value": {
+                "solid": "srgb:1.000,1.000,1.000,1.000"
+              }
+            }
+          ]
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.06
+      }
+    }
+  ],
+  "supported-platforms": {
+    "squares": "shared"
+  }
+}

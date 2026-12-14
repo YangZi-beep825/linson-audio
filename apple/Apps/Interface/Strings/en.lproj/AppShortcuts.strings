@@ -1,0 +1,7 @@
+"Record with ${applicationName}" = "Record with ${applicationName}";
+"Start a ${applicationName} recording" = "Start a ${applicationName} recording";
+"Stop ${applicationName} recording" = "Stop ${applicationName} recording";
+"Mark in ${applicationName}" = "Mark in ${applicationName}";
+"Get my latest ${applicationName} transcript" = "Get my latest ${applicationName} transcript";
+"Get today's ${applicationName} transcripts" = "Get today's ${applicationName} transcripts";
+"Mark without opening ${applicationName}" = "Mark without opening ${applicationName}";

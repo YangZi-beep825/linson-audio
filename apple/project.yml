@@ -1,0 +1,156 @@
+name: Jotto
+options:
+  bundleIdPrefix: io.github.yangzi-beep825.linson.audio
+  deploymentTarget:
+    iOS: "26.0"
+    watchOS: "26.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    CODE_SIGN_STYLE: Automatic
+
+    JOTTO_APP_BUNDLE_ID: io.github.yangzi-beep825.linson.audio
+    MARKETING_VERSION: "1.3.0"
+    CURRENT_PROJECT_VERSION: "24"
+    ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+targets:
+  Jotto:
+    type: application
+    platform: iOS
+    scheme:
+      testTargets: [JottoNASBackupTests, JottoNASBackupUITests]
+    # The watch's segment writer records on the phone too.
+    sources: [Apps/iOS, Apps/Interface, Apps/PhoneShared, Apps/Watch/SegmentWriter.swift, Apps/Watch/CaptureRecovery.swift, Apps/Privacy, Tests/NASBackupSimulatorSmoke.swift]
+    dependencies:
+      - target: JottoWatch
+      - target: JottoLiveActivity
+    # Self-signed builds fetch optional models as source builds, without
+    # the App Store's managed asset extension or an App Groups capability.
+    entitlements:
+      path: Apps/iOS/Jotto.entitlements
+      properties: {}
+    info:
+      path: Apps/iOS/Info.plist
+      properties:
+        CFBundleDisplayName: Linson Audio
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+
+        ITSAppUsesNonExemptEncryption: false
+        UILaunchScreen: {}
+        NSSupportsLiveActivities: true
+        # Recording on the iPhone keeps going with the screen locked;
+        # processing finishes what a wake from the watch didn't have time for;
+        # location follows where a recording goes, which keeps jotto
+        # running for the watch's parts (Settings → Places, PlaceTracker).
+        UIBackgroundModes: [audio, processing, location]
+        BGTaskSchedulerPermittedIdentifiers:
+          - $(JOTTO_APP_BUNDLE_ID).pipeline
+          - $(JOTTO_APP_BUNDLE_ID).finish.*
+          - $(JOTTO_APP_BUNDLE_ID).nas-backup
+        NSMicrophoneUsageDescription: Linson Audio uses the microphone when you start recording on this iPhone.
+        NSLocalNetworkUsageDescription: Linson Audio uses the local network when available to back up iPhone and Apple Watch recordings to your NAS.
+        NSLocationWhenInUseUsageDescription: "Linson Audio notes where you record and stays active to transcribe Apple Watch audio as it arrives. Locations stay on this iPhone."
+        NSLocationAlwaysAndWhenInUseUsageDescription: "Linson Audio uses location from recording until transcription finishes, even when you start on Apple Watch with this iPhone locked. Locations stay on this iPhone."
+        # Opens a recording's Live screen from its lock-screen activity.
+        CFBundleURLTypes:
+          - CFBundleURLName: $(JOTTO_APP_BUNDLE_ID)
+            CFBundleURLSchemes: [linson-audio]
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        # Retain upstream local development support for transcription. NAS
+        # backup separately enforces HTTPS, Apple TLS and zero redirects.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+    settings:
+      base:
+        "CODE_SIGN_IDENTITY[sdk=iphoneos*]": Apple Development
+        PRODUCT_BUNDLE_IDENTIFIER: $(JOTTO_APP_BUNDLE_ID)
+        TARGETED_DEVICE_FAMILY: "1"  # iPhone only
+  JottoLiveActivity:
+    type: app-extension
+    platform: iOS
+    sources: [Apps/LiveActivity, Apps/Interface/Strings, Apps/Interface/Linson.xcassets, Apps/PhoneShared, Apps/Privacy]
+    info:
+      path: Apps/LiveActivity/Info.plist
+      properties:
+        CFBundleDisplayName: Linson Audio
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        "CODE_SIGN_IDENTITY[sdk=iphoneos*]": Apple Development
+        PRODUCT_BUNDLE_IDENTIFIER: $(JOTTO_APP_BUNDLE_ID).liveactivity
+        ASSETCATALOG_COMPILER_APPICON_NAME: ""
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) JOTTO_LIVE_EXTENSION
+  JottoWatch:
+    type: application
+    platform: watchOS
+    scheme: {}
+    sources: [Apps/Watch, Apps/Interface, Apps/Shared, Apps/Privacy]
+    dependencies:
+      - target: JottoWatchWidgets
+    entitlements:
+      path: Apps/Watch/JottoWatch.entitlements
+      properties: {}
+    info:
+      path: Apps/Watch/Info.plist
+      properties:
+        CFBundleDisplayName: Linson Audio
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        ITSAppUsesNonExemptEncryption: false
+        WKApplication: true
+        WKCompanionAppBundleIdentifier: $(JOTTO_APP_BUNDLE_ID)
+        # Keeps recording with the screen off (Background Modes → Audio).
+        UIBackgroundModes: [audio]
+        NSMicrophoneUsageDescription: Linson Audio uses the microphone when you start recording on this Apple Watch.
+    settings:
+      base:
+        "CODE_SIGN_IDENTITY[sdk=watchos*]": Apple Development
+        PRODUCT_BUNDLE_IDENTIFIER: $(JOTTO_APP_BUNDLE_ID).watchkitapp
+  JottoWatchWidgets:
+    type: app-extension
+    platform: watchOS
+    sources: [Apps/WatchWidgets, Apps/Interface/Strings, Apps/Interface/Linson.xcassets, Apps/Shared, Apps/Privacy]
+    entitlements:
+      path: Apps/WatchWidgets/JottoWatchWidgets.entitlements
+      properties: {}
+    info:
+      path: Apps/WatchWidgets/Info.plist
+      properties:
+        CFBundleDisplayName: Linson Audio
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        "CODE_SIGN_IDENTITY[sdk=watchos*]": Apple Development
+        PRODUCT_BUNDLE_IDENTIFIER: $(JOTTO_APP_BUNDLE_ID).watchkitapp.widgets
+        ASSETCATALOG_COMPILER_APPICON_NAME: ""
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) JOTTO_WIDGETS
+  JottoNASBackupTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests/NASBackupTests]
+    dependencies:
+      - target: Jotto
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: true
+        PRODUCT_BUNDLE_IDENTIFIER: $(JOTTO_APP_BUNDLE_ID).tests
+  JottoNASBackupUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [Tests/NASBackupUITests]
+    dependencies:
+      - target: Jotto
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: true
+        PRODUCT_BUNDLE_IDENTIFIER: $(JOTTO_APP_BUNDLE_ID).uitests

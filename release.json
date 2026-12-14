@@ -1,0 +1,39 @@
+{
+  "version": "1.3.0",
+  "tag": "v1.3.0",
+  "stage": "preview",
+  "package": "io.github.linson.audio",
+  "version_code": 13001,
+  "android": {
+    "domestic": {
+      "file": "Linson-1.3.0-domestic.apk",
+      "bytes": 123579,
+      "sha256": "744f5c8023173e60e5fefb1f8f68c6b3e6da62e2770e9d5020a725938692142a",
+      "min_sdk": 28,
+      "gms_data_layer": false
+    },
+    "phone": {
+      "file": "Linson-1.3.0-phone.apk",
+      "bytes": 2177205,
+      "sha256": "465259343a35d7a3bd70e8f25aef2011ccbd73f966f7b6d8bf827a2dabcf77c0",
+      "min_sdk": 28,
+      "gms_data_layer": true
+    },
+    "wear": {
+      "file": "Linson-1.3.0-wear.apk",
+      "bytes": 2123957,
+      "sha256": "2fbd286396afceb2698260812b7a6459d2e4a7d9fa3563a2435ba6db7a459950",
+      "min_sdk": 30,
+      "gms_data_layer": true
+    }
+  },
+  "apple": {
+    "minimum_ios": 26,
+    "minimum_watchos": 26,
+    "build": 24,
+    "distribution": "source-only",
+    "signing": "recipient-xcode",
+    "ipa": null
+  },
+  "certificate_sha256": "f81cbc76844d7009cec710977e872d74519ab371e6164f41102ee9247080dc1f"
+}

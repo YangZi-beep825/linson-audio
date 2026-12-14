@@ -1,0 +1,17 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <application>
+        <service android:name="io.github.linson.audio.RecorderService" android:foregroundServiceType="microphone" android:exported="false" android:stopWithTask="false"/>
+        <activity android:name=".BackupActivity" android:exported="false" />
+        <activity android:name=".TranscriptionActivity" android:exported="false" />
+        <service android:name=".Backup$UploadJob" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="true" />
+        <service android:name=".Transfer$SyncJob" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="true" />
+        <service android:name=".ReceiveService" android:exported="true">
+            <intent-filter>
+                <action android:name="com.google.android.gms.wearable.DATA_CHANGED" />
+                <data android:scheme="wear" android:host="*" android:pathPrefix="/linson/v1/audio/" />
+            </intent-filter>
+        </service>
+    </application>
+</manifest>

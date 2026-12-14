@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">凌臣录音</string>
+    <style name="LinsonTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:colorAccent">#6DE6D0</item>
+        <item name="android:windowBackground">#0C1525</item>
+        <item name="android:statusBarColor">#0C1525</item>
+        <item name="android:navigationBarColor">#0C1525</item>
+    </style>
+</resources>

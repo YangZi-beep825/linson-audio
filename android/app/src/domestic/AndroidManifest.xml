@@ -1,0 +1,10 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <application>
+        <service android:name="io.github.linson.audio.RecorderService" android:foregroundServiceType="microphone" android:exported="false" android:stopWithTask="false"/>
+        <activity android:name=".BackupActivity" android:exported="false" />
+        <activity android:name=".TranscriptionActivity" android:exported="false" />
+        <service android:name=".Backup$UploadJob" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="true" />
+    </application>
+</manifest>

@@ -1,0 +1,7 @@
+"Record with ${applicationName}" = "用 ${applicationName} 录音";
+"Start a ${applicationName} recording" = "用 ${applicationName} 开始录音";
+"Stop ${applicationName} recording" = "停止 ${applicationName} 录音";
+"Mark in ${applicationName}" = "在 ${applicationName} 中标记重点";
+"Get my latest ${applicationName} transcript" = "获取我在 ${applicationName} 中的最新转写";
+"Get today's ${applicationName} transcripts" = "获取 ${applicationName} 今天的转写";
+"Mark without opening ${applicationName}" = "不打开 ${applicationName} 直接标记";
